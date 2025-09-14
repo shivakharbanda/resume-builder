@@ -228,7 +228,9 @@ Create multiple resume versions by:
 - **Printing**: Optimized for A4 and Letter size paper
 
 ### Sample Output
-Check out `generated_resume.html` for an example of what the final resume looks like. The sample demonstrates:
+Check out `generated_resume.html` for an example of what the final resume looks like, or view a live sample at: **https://shivakharbanda.github.io/resume-builder/**
+
+The sample demonstrates:
 - Professional formatting and typography
 - Project-based experience presentation
 - Clean skills categorization
