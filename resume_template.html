@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if name %}{{ name }} - Resume{% else %}Resume{% endif %}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        /* ---------- Screen (normal view) ---------- */
+        :root {
+            /* Font sizes (screen) */
+            --fs-body: 9.5pt;
+            --fs-contact: 6.6pt;
+            --fs-name: 16.4pt;
+            --fs-section: 9.2pt;
+            --fs-item-title: 9.2pt;
+            --fs-company: 8.6pt;
+            --fs-date: 8.6pt;
+            --fs-project-name: 9.4pt;
+            --fs-resp: 7.9pt;
+            --fs-tech: 7.9pt;
+
+            /* Spacing (screen) */
+            --sp-xxs: 1.6pt;
+            --sp-xs: 3.2pt;
+            --sp-s: 5pt;
+            --sp-m: 7pt;
+            --sp-l: 8.5pt;
+
+            --ink: #333;
+            --ink-subtle: #555;
+            --ink-muted: #666;
+            --brand: #2c3e50;
+            --brand-soft: #34495e;
+            --rule: #bdc3c7;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.22;
+            color: var(--ink);
+            max-width: 8in;
+            margin: 0 auto;
+            padding: 0.2in;
+            background: #fff;
+            font-size: var(--fs-body);
+        }
+
+        /* Keep things compact but readable on screen */
+        .header {
+            text-align: center;
+            margin-bottom: var(--sp-m);
+            border-bottom: 1.4px solid var(--brand);
+            padding-bottom: var(--sp-xs);
+        }
+
+        .name {
+            font-size: var(--fs-name);
+            font-weight: 700;
+            color: var(--brand);
+            letter-spacing: .2px;
+            margin-bottom: var(--sp-xs);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: var(--fs-contact);
+            color: var(--ink-subtle)
+        }
+
+        .contact-info span {
+            white-space: nowrap
+        }
+
+        .contact-info a {
+            color: var(--brand);
+            text-decoration: none
+        }
+
+        .section {
+            margin-bottom: var(--sp-m)
+        }
+
+        .section-title {
+            font-size: var(--fs-section);
+            font-weight: 700;
+            color: var(--brand);
+            border-bottom: 1px solid var(--rule);
+            padding-bottom: var(--sp-xxs);
+            margin-bottom: var(--sp-xs);
+            text-transform: uppercase;
+            letter-spacing: .35px
+        }
+
+        .experience-item,
+        .education-item,
+        .project-item {
+            margin-bottom: var(--sp-s);
+            page-break-inside: avoid
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: var(--sp-xxs);
+            gap: var(--sp-s)
+        }
+
+        .item-title {
+            font-weight: 700;
+            font-size: var(--fs-item-title);
+            color: var(--brand)
+        }
+
+        .company,
+        .institution {
+            font-style: italic;
+            color: var(--ink-subtle);
+            font-size: var(--fs-company)
+        }
+
+        .date {
+            font-size: var(--fs-date);
+            color: var(--ink-muted);
+            white-space: nowrap
+        }
+
+        .project-section {
+            margin-top: var(--sp-xxs);
+            margin-left: 10px
+        }
+
+        .project-name {
+            font-weight: 700;
+            color: var(--brand-soft);
+            font-size: var(--fs-project-name);
+            margin-bottom: var(--sp-xxs)
+        }
+
+        .responsibilities {
+            margin-left: 14px;
+            margin-top: var(--sp-xxs)
+        }
+
+        .responsibilities li {
+            margin-bottom: .4pt;
+            line-height: 1.18;
+            font-size: var(--fs-resp)
+        }
+
+        .project-tech {
+            font-style: italic;
+            color: var(--ink-muted);
+            font-size: var(--fs-tech)
+        }
+
+        .project-desc {
+            font-size: var(--fs-tech);
+            color: var(--ink-subtle);
+            margin-bottom: var(--sp-xxs)
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 132px 1fr;
+            gap: 6px;
+            align-items: start
+        }
+
+        .skill-category {
+            font-weight: 700;
+            text-align: left;
+            font-size: var(--fs-tech);
+            color: var(--brand)
+        }
+
+        .skill-list {
+            color: var(--ink-subtle);
+            font-size: var(--fs-tech);
+            line-height: 1.4
+        }
+
+        /* ---------- Print (use leftover space, no second page) ---------- */
+        @page {
+            size: A4;
+            /* force A4; remove if you prefer Letter */
+            margin: 0.35in;
+            /* tighter page margins to reclaim space */
+        }
+
+        @media print {
+
+            /* Let content use full printable area */
+            html,
+            body {
+                width: auto;
+                max-width: none
+            }
+
+            body {
+                padding: 0.1in;
+                /* inner padding; page margins handle outer */
+                line-height: 1;
+                font-size: 8pt;
+                /* scale body text up for print */
+            }
+
+            /* Relax "avoid" so the last section can fill page 1 instead of jumping */
+            .section,
+            .experience-item,
+            .education-item,
+            .project-item,
+            .skills-grid {
+                break-inside: auto;
+                page-break-inside: auto;
+            }
+
+            .section-title {
+                break-before: auto
+            }
+
+            /* Scale headings/lists up to use whitespace without spilling */
+            .name {
+                font-size: 17.2pt
+            }
+
+            .contact-info {
+                font-size: 7pt;
+                gap: 5px
+            }
+
+            .section-title {
+                font-size: 9pt
+            }
+
+            .item-title {
+                font-size: 8.8pt
+            }
+
+            .company,
+            .institution,
+            .date {
+                font-size: 8pt
+            }
+
+            .project-name {
+                font-size: 8.8pt
+            }
+
+            .responsibilities li {
+                font-size: 8.6pt;
+                line-height: 1.22
+            }
+
+            .project-tech,
+            .project-desc {
+                font-size: 8.5pt
+            }
+
+            /* Skills: keep dense but legible; widen value column a bit */
+            .skills-grid {
+                gap: 5px;
+                grid-template-columns: 128px 1fr
+            }
+
+            .skill-category,
+            .skill-list {
+                font-size: 9.5pt;
+                line-height: 1.4
+            }
+
+            /* Tighten vertical rhythm slightly to fine-tune height */
+            .section {
+                margin-bottom: 8pt
+            }
+
+            .header {
+                margin-bottom: 8pt;
+                padding-bottom: 6pt
+            }
+
+            body {
+                font-size: 9.6pt;
+            }
+
+            .responsibilities li {
+                font-size: 9.2pt;
+                line-height: 1.22;
+            }
+
+            .section-title {
+                font-size: 9.6pt;
+            }
+
+            .item-title,
+            .project-name {
+                font-size: 9.4pt;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        {% if name %}
+        <h1 class="name">{{ name }}</h1>
+        {% endif %}
+        
+        {% if contact %}
+        <div class="contact-info">
+            {% set contact_items = [] %}
+            
+            {% if contact.location %}
+                {% set _ = contact_items.append(contact.location) %}
+            {% endif %}
+            
+            {% if contact.email %}
+                {% set _ = contact_items.append('<a href="mailto:' + contact.email + '">' + contact.email + '</a>') %}
+            {% endif %}
+            
+            {% if contact.phone %}
+                {% set _ = contact_items.append(contact.phone) %}
+            {% endif %}
+            
+            {% if contact.profiles %}
+                {% for profile in contact.profiles %}
+                    {% if profile.url %}
+                        {% if profile.network and profile.network.lower() == 'linkedin' %}
+                            {% set _ = contact_items.append('<a href="' + profile.url + '">linkedin.com/in/' + profile.url.split('/')[-1] + '</a>') %}
+                        {% elif profile.network and profile.network.lower() == 'github' %}
+                            {% set _ = contact_items.append('<a href="' + profile.url + '">github.com/' + profile.url.split('/')[-1] + '</a>') %}
+                        {% else %}
+                            {% set _ = contact_items.append('<a href="' + profile.url + '">' + (profile.network or profile.url) + '</a>') %}
+                        {% endif %}
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+            
+            {{ contact_items | join(' | ') | safe }}
+        </div>
+        {% endif %}
+    </header>
+
+    <!-- Summary Section -->
+    {% if summary %}
+    <section class="section">
+        <h2 class="section-title">Summary</h2>
+        <p class="summary">{{ summary }}</p>
+    </section>
+    {% endif %}
+
+    <!-- Experience Section -->
+    {% if experience and experience|length > 0 %}
+    <section class="section">
+        <h2 class="section-title">Professional Experience</h2>
+        
+        {% for exp in experience %}
+        <div class="experience-item">
+            <div class="item-header">
+                <div>
+                    {% if exp.title %}
+                    <div class="item-title">{{ exp.title }}</div>
+                    {% endif %}
+                    {% if exp.company %}
+                    <div class="company">{{ exp.company }}</div>
+                    {% endif %}
+                </div>
+                {% if exp.startDate or exp.endDate %}
+                <div class="date">
+                    {% if exp.startDate %}{{ exp.startDate }}{% endif %}{% if exp.startDate and exp.endDate %} &ndash; {% endif %}{% if exp.endDate %}{{ exp.endDate }}{% else %}{% if exp.startDate %}Present{% endif %}{% endif %}
+                </div>
+                {% endif %}
+            </div>
+
+            {% if exp.projects and exp.projects|length > 0 %}
+                {% for project in exp.projects %}
+                <div class="project-section">
+                    {% if project.name %}
+                    <div class="project-name">{{ project.name }}</div>
+                    {% endif %}
+                    
+                    {% if project.highlights and project.highlights|length > 0 %}
+                    <ul class="responsibilities">
+                        {% for highlight in project.highlights %}
+                        <li>{{ highlight }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            {% if exp.responsibilities and exp.responsibilities|length > 0 %}
+            <ul class="responsibilities">
+                {% for responsibility in exp.responsibilities %}
+                <li>{{ responsibility }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            {% if exp.description %}
+            <div class="project-desc">{{ exp.description }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <!-- Skills Section -->
+    {% if skills %}
+    <section class="section">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            {% if skills.languages and skills.languages|length > 0 %}
+            <div class="skill-category">Languages:</div>
+            <div class="skill-list">{{ skills.languages | join(', ') }}</div>
+            {% endif %}
+
+            {% if skills.frameworksAndLibraries and skills.frameworksAndLibraries|length > 0 %}
+            <div class="skill-category">Frameworks & Libraries:</div>
+            <div class="skill-list">{{ skills.frameworksAndLibraries | join(', ') }}</div>
+            {% endif %}
+
+            {% if skills.dataAndInfrastructure and skills.dataAndInfrastructure|length > 0 %}
+            <div class="skill-category">Data & Infrastructure:</div>
+            <div class="skill-list">{{ skills.dataAndInfrastructure | join(', ') }}</div>
+            {% endif %}
+
+            {% if skills.toolsAndPlatforms and skills.toolsAndPlatforms|length > 0 %}
+            <div class="skill-category">Tools & Platforms:</div>
+            <div class="skill-list">{{ skills.toolsAndPlatforms | join(', ') }}</div>
+            {% endif %}
+
+            {% if skills.technologies and skills.technologies|length > 0 %}
+            <div class="skill-category">Technologies:</div>
+            <div class="skill-list">{{ skills.technologies | join(', ') }}</div>
+            {% endif %}
+
+            {% if skills.databases and skills.databases|length > 0 %}
+            <div class="skill-category">Databases:</div>
+            <div class="skill-list">{{ skills.databases | join(', ') }}</div>
+            {% endif %}
+
+            {% if skills.cloud and skills.cloud|length > 0 %}
+            <div class="skill-category">Cloud:</div>
+            <div class="skill-list">{{ skills.cloud | join(', ') }}</div>
+            {% endif %}
+
+            {% if skills.other and skills.other|length > 0 %}
+            <div class="skill-category">Other:</div>
+            <div class="skill-list">{{ skills.other | join(', ') }}</div>
+            {% endif %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Projects Section -->
+    {% if projects and projects|length > 0 %}
+    <section class="section">
+        <h2 class="section-title">Personal Projects</h2>
+        
+        {% for project in projects %}
+        <div class="project-item">
+            <div class="project-name">
+                {% if project.name %}{{ project.name }}{% endif %}
+                {% if project.links %}
+                    {% for link_type, link_url in project.links.items() %}
+                        {% if link_url %}
+                        <a href="{{ link_url }}" style="font-size: 8pt; color: #3498db; text-decoration: none;">[{{ link_type | title }}]</a>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+            </div>
+            {% if project.description %}
+            <div class="project-desc">{{ project.description }}</div>
+            {% endif %}
+            {% if project.technologies %}
+            <div class="project-tech">({{ project.technologies | join(', ') }})</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <!-- Education Section -->
+    {% if education and education|length > 0 %}
+    <section class="section">
+        <h2 class="section-title">Education</h2>
+        
+        {% for edu in education %}
+        <div class="education-item">
+            <div class="item-header">
+                <div>
+                    <div class="item-title">
+                        {% if edu.degree %}{{ edu.degree }}{% endif %}{% if edu.degree and edu.institution %} &ndash; {% endif %}{% if edu.institution %}{{ edu.institution }}{% endif %}
+                    </div>
+                    {% if edu.location %}
+                    <div class="company">{{ edu.location }}</div>
+                    {% endif %}
+                </div>
+                {% if edu.startYear or edu.endYear %}
+                <div class="date">
+                    {% if edu.startYear %}{{ edu.startYear }}{% endif %}{% if edu.startYear and edu.endYear %} &ndash; {% endif %}{% if edu.endYear %}{{ edu.endYear }}{% endif %}
+                </div>
+                {% endif %}
+            </div>
+            {% if edu.gpa %}
+            <div class="project-desc">GPA: {{ edu.gpa }}</div>
+            {% endif %}
+            {% if edu.relevant_coursework and edu.relevant_coursework|length > 0 %}
+            <div class="project-desc">Relevant Coursework: {{ edu.relevant_coursework | join(', ') }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <!-- Certifications Section -->
+    {% if certifications and certifications|length > 0 %}
+    <section class="section">
+        <h2 class="section-title">Certifications</h2>
+        
+        {% for cert in certifications %}
+        <div class="education-item">
+            <div class="item-header">
+                <div>
+                    <div class="item-title">{{ cert.name }}</div>
+                    {% if cert.issuer %}
+                    <div class="company">{{ cert.issuer }}</div>
+                    {% endif %}
+                </div>
+                {% if cert.date %}
+                <div class="date">{{ cert.date }}</div>
+                {% endif %}
+            </div>
+            {% if cert.description %}
+            <div class="project-desc">{{ cert.description }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <!-- Achievements/Awards Section -->
+    {% if achievements and achievements|length > 0 %}
+    <section class="section">
+        <h2 class="section-title">Achievements</h2>
+        
+        {% for achievement in achievements %}
+        <div class="education-item">
+            <div class="item-header">
+                <div>
+                    <div class="item-title">{{ achievement.title }}</div>
+                    {% if achievement.organization %}
+                    <div class="company">{{ achievement.organization }}</div>
+                    {% endif %}
+                </div>
+                {% if achievement.date %}
+                <div class="date">{{ achievement.date }}</div>
+                {% endif %}
+            </div>
+            {% if achievement.description %}
+            <div class="project-desc">{{ achievement.description }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+{
+  "name": "Jordan Mitchell",
+  "contact": {
+    "location": "Austin, TX",
+    "email": "j.mitchell@example.com",
+    "phone": "555-987-6543",
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "url": "https://www.linkedin.com/in/jordan-mitchell"
+      },
+      {
+        "network": "GitHub",
+        "url": "https://github.com/jmitchell-dev"
+      }
+    ]
+  },
+  "summary": "Results-driven Software Engineer specializing in full-stack development, cloud infrastructure, and scalable systems. Proven record of optimizing applications to improve performance by up to 40% and delivering enterprise solutions supporting over 1M+ users.",
+  "experience": [
+    {
+      "title": "Senior Software Engineer",
+      "company": "TechNova Solutions",
+      "startDate": "2021-06",
+      "endDate": "2025-08",
+      "projects": [
+        {
+          "name": "E-commerce Platform Modernization",
+          "highlights": [
+            "Spearheaded migration from monolithic architecture to microservices, reducing deployment time by 60%.",
+            "Optimized payment processing pipeline, decreasing transaction errors by 35%.",
+            "Led 6-person engineering team, delivering platform enhancements under budget and 2 weeks ahead of schedule."
+          ]
+        },
+        {
+          "name": "Customer Analytics Dashboard",
+          "highlights": [
+            "Designed and implemented real-time analytics dashboard for 500K+ users.",
+            "Built ETL pipelines that reduced data latency from 24 hours to under 5 minutes.",
+            "Collaborated with cross-functional teams to improve customer retention by 18%."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software Engineer",
+      "company": "CloudSphere Inc.",
+      "startDate": "2018-03",
+      "endDate": "2021-05",
+      "projects": [
+        {
+          "name": "Cloud Resource Optimizer",
+          "highlights": [
+            "Developed automated scaling solution reducing cloud spend by 22%.",
+            "Programmed monitoring tools that decreased downtime by 40%.",
+            "Standardized deployment processes, reducing onboarding time for new engineers by 50%."
+          ]
+        },
+        {
+          "name": "Internal Tools Development",
+          "highlights": [
+            "Created CI/CD pipeline, accelerating release cycles from monthly to weekly.",
+            "Built custom integrations with Jira and Slack improving team communication and productivity.",
+            "Streamlined bug triage workflow, reducing resolution times by 30%."
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": {
+    "languages": ["Python", "JavaScript", "TypeScript", "Java", "SQL"],
+    "frameworksAndLibraries": ["React", "Node.js", "Express", "Django", "Spring Boot"],
+    "dataAndInfrastructure": ["PostgreSQL", "MongoDB", "AWS", "Docker", "Kubernetes", "Terraform"],
+    "toolsAndPlatforms": ["Git", "Jenkins", "Jira", "Figma", "Grafana", "Prometheus"]
+  },
+  "projects": [
+    {
+      "name": "Open Source Data Visualization Library",
+      "links": {
+        "github": "https://github.com/jmitchell-dev/dataviz-lib",
+        "pypi": "https://pypi.org/project/dataviz-lib/",
+        "docs": "https://dataviz-lib.readthedocs.io",
+        "mcpGithub": "https://github.com/jmitchell-dev/dataviz-lib"
+      },
+      "description": "Created a Python library for interactive data visualization with 5K+ downloads and integration into 3 enterprise analytics platforms."
+    },
+    {
+      "name": "TaskFlow Automation App",
+      "links": {
+        "github": "https://github.com/jmitchell-dev/taskflow-app"
+      },
+      "description": "Developed a cross-platform task automation tool using Electron and React; adopted by 200+ small businesses for workflow management."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Computer Science",
+      "institution": "University of Texas at Austin",
+      "startYear": 2014,
+      "endYear": 2018
+    }
+  ]
+}

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jordan Mitchell - Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        /* ---------- Screen (normal view) ---------- */
+        :root {
+            /* Font sizes (screen) */
+            --fs-body: 9.5pt;
+            --fs-contact: 6.6pt;
+            --fs-name: 16.4pt;
+            --fs-section: 9.2pt;
+            --fs-item-title: 9.2pt;
+            --fs-company: 8.6pt;
+            --fs-date: 8.6pt;
+            --fs-project-name: 9.4pt;
+            --fs-resp: 7.9pt;
+            --fs-tech: 7.9pt;
+
+            /* Spacing (screen) */
+            --sp-xxs: 1.6pt;
+            --sp-xs: 3.2pt;
+            --sp-s: 5pt;
+            --sp-m: 7pt;
+            --sp-l: 8.5pt;
+
+            --ink: #333;
+            --ink-subtle: #555;
+            --ink-muted: #666;
+            --brand: #2c3e50;
+            --brand-soft: #34495e;
+            --rule: #bdc3c7;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.22;
+            color: var(--ink);
+            max-width: 8in;
+            margin: 0 auto;
+            padding: 0.2in;
+            background: #fff;
+            font-size: var(--fs-body);
+        }
+
+        /* Keep things compact but readable on screen */
+        .header {
+            text-align: center;
+            margin-bottom: var(--sp-m);
+            border-bottom: 1.4px solid var(--brand);
+            padding-bottom: var(--sp-xs);
+        }
+
+        .name {
+            font-size: var(--fs-name);
+            font-weight: 700;
+            color: var(--brand);
+            letter-spacing: .2px;
+            margin-bottom: var(--sp-xs);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: var(--fs-contact);
+            color: var(--ink-subtle)
+        }
+
+        .contact-info span {
+            white-space: nowrap
+        }
+
+        .contact-info a {
+            color: var(--brand);
+            text-decoration: none
+        }
+
+        .section {
+            margin-bottom: var(--sp-m)
+        }
+
+        .section-title {
+            font-size: var(--fs-section);
+            font-weight: 700;
+            color: var(--brand);
+            border-bottom: 1px solid var(--rule);
+            padding-bottom: var(--sp-xxs);
+            margin-bottom: var(--sp-xs);
+            text-transform: uppercase;
+            letter-spacing: .35px
+        }
+
+        .experience-item,
+        .education-item,
+        .project-item {
+            margin-bottom: var(--sp-s);
+            page-break-inside: avoid
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: var(--sp-xxs);
+            gap: var(--sp-s)
+        }
+
+        .item-title {
+            font-weight: 700;
+            font-size: var(--fs-item-title);
+            color: var(--brand)
+        }
+
+        .company,
+        .institution {
+            font-style: italic;
+            color: var(--ink-subtle);
+            font-size: var(--fs-company)
+        }
+
+        .date {
+            font-size: var(--fs-date);
+            color: var(--ink-muted);
+            white-space: nowrap
+        }
+
+        .project-section {
+            margin-top: var(--sp-xxs);
+            margin-left: 10px
+        }
+
+        .project-name {
+            font-weight: 700;
+            color: var(--brand-soft);
+            font-size: var(--fs-project-name);
+            margin-bottom: var(--sp-xxs)
+        }
+
+        .responsibilities {
+            margin-left: 14px;
+            margin-top: var(--sp-xxs)
+        }
+
+        .responsibilities li {
+            margin-bottom: .4pt;
+            line-height: 1.18;
+            font-size: var(--fs-resp)
+        }
+
+        .project-tech {
+            font-style: italic;
+            color: var(--ink-muted);
+            font-size: var(--fs-tech)
+        }
+
+        .project-desc {
+            font-size: var(--fs-tech);
+            color: var(--ink-subtle);
+            margin-bottom: var(--sp-xxs)
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 132px 1fr;
+            gap: 6px;
+            align-items: start
+        }
+
+        .skill-category {
+            font-weight: 700;
+            text-align: left;
+            font-size: var(--fs-tech);
+            color: var(--brand)
+        }
+
+        .skill-list {
+            color: var(--ink-subtle);
+            font-size: var(--fs-tech);
+            line-height: 1.4
+        }
+
+        /* ---------- Print (use leftover space, no second page) ---------- */
+        @page {
+            size: A4;
+            /* force A4; remove if you prefer Letter */
+            margin: 0.35in;
+            /* tighter page margins to reclaim space */
+        }
+
+        @media print {
+
+            /* Let content use full printable area */
+            html,
+            body {
+                width: auto;
+                max-width: none
+            }
+
+            body {
+                padding: 0.1in;
+                /* inner padding; page margins handle outer */
+                line-height: 1;
+                font-size: 8pt;
+                /* scale body text up for print */
+            }
+
+            /* Relax "avoid" so the last section can fill page 1 instead of jumping */
+            .section,
+            .experience-item,
+            .education-item,
+            .project-item,
+            .skills-grid {
+                break-inside: auto;
+                page-break-inside: auto;
+            }
+
+            .section-title {
+                break-before: auto
+            }
+
+            /* Scale headings/lists up to use whitespace without spilling */
+            .name {
+                font-size: 17.2pt
+            }
+
+            .contact-info {
+                font-size: 7pt;
+                gap: 5px
+            }
+
+            .section-title {
+                font-size: 9pt
+            }
+
+            .item-title {
+                font-size: 8.8pt
+            }
+
+            .company,
+            .institution,
+            .date {
+                font-size: 8pt
+            }
+
+            .project-name {
+                font-size: 8.8pt
+            }
+
+            .responsibilities li {
+                font-size: 8.6pt;
+                line-height: 1.22
+            }
+
+            .project-tech,
+            .project-desc {
+                font-size: 8.5pt
+            }
+
+            /* Skills: keep dense but legible; widen value column a bit */
+            .skills-grid {
+                gap: 5px;
+                grid-template-columns: 128px 1fr
+            }
+
+            .skill-category,
+            .skill-list {
+                font-size: 9.5pt;
+                line-height: 1.4
+            }
+
+            /* Tighten vertical rhythm slightly to fine-tune height */
+            .section {
+                margin-bottom: 8pt
+            }
+
+            .header {
+                margin-bottom: 8pt;
+                padding-bottom: 6pt
+            }
+
+            body {
+                font-size: 9.6pt;
+            }
+
+            .responsibilities li {
+                font-size: 9.2pt;
+                line-height: 1.22;
+            }
+
+            .section-title {
+                font-size: 9.6pt;
+            }
+
+            .item-title,
+            .project-name {
+                font-size: 9.4pt;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        
+        <h1 class="name">Jordan Mitchell</h1>
+        
+        
+        
+        <div class="contact-info">
+            
+            
+            
+                
+            
+            
+            
+                
+            
+            
+            
+                
+            
+            
+            
+                
+                    
+                        
+                            
+                        
+                    
+                
+                    
+                        
+                            
+                        
+                    
+                
+            
+            
+            Austin, TX | <a href="mailto:j.mitchell@example.com">j.mitchell@example.com</a> | 555-987-6543 | <a href="https://www.linkedin.com/in/jordan-mitchell">linkedin.com/in/jordan-mitchell</a> | <a href="https://github.com/jmitchell-dev">github.com/jmitchell-dev</a>
+        </div>
+        
+    </header>
+
+    <!-- Summary Section -->
+    
+    <section class="section">
+        <h2 class="section-title">Summary</h2>
+        <p class="summary">Results-driven Software Engineer specializing in full-stack development, cloud infrastructure, and scalable systems. Proven record of optimizing applications to improve performance by up to 40% and delivering enterprise solutions supporting over 1M+ users.</p>
+    </section>
+    
+
+    <!-- Experience Section -->
+    
+    <section class="section">
+        <h2 class="section-title">Professional Experience</h2>
+        
+        
+        <div class="experience-item">
+            <div class="item-header">
+                <div>
+                    
+                    <div class="item-title">Senior Software Engineer</div>
+                    
+                    
+                    <div class="company">TechNova Solutions</div>
+                    
+                </div>
+                
+                <div class="date">
+                    2021-06 &ndash; 2025-08
+                </div>
+                
+            </div>
+
+            
+                
+                <div class="project-section">
+                    
+                    <div class="project-name">E-commerce Platform Modernization</div>
+                    
+                    
+                    
+                    <ul class="responsibilities">
+                        
+                        <li>Spearheaded migration from monolithic architecture to microservices, reducing deployment time by 60%.</li>
+                        
+                        <li>Optimized payment processing pipeline, decreasing transaction errors by 35%.</li>
+                        
+                        <li>Led 6-person engineering team, delivering platform enhancements under budget and 2 weeks ahead of schedule.</li>
+                        
+                    </ul>
+                    
+                </div>
+                
+                <div class="project-section">
+                    
+                    <div class="project-name">Customer Analytics Dashboard</div>
+                    
+                    
+                    
+                    <ul class="responsibilities">
+                        
+                        <li>Designed and implemented real-time analytics dashboard for 500K+ users.</li>
+                        
+                        <li>Built ETL pipelines that reduced data latency from 24 hours to under 5 minutes.</li>
+                        
+                        <li>Collaborated with cross-functional teams to improve customer retention by 18%.</li>
+                        
+                    </ul>
+                    
+                </div>
+                
+            
+
+            
+
+            
+        </div>
+        
+        <div class="experience-item">
+            <div class="item-header">
+                <div>
+                    
+                    <div class="item-title">Software Engineer</div>
+                    
+                    
+                    <div class="company">CloudSphere Inc.</div>
+                    
+                </div>
+                
+                <div class="date">
+                    2018-03 &ndash; 2021-05
+                </div>
+                
+            </div>
+
+            
+                
+                <div class="project-section">
+                    
+                    <div class="project-name">Cloud Resource Optimizer</div>
+                    
+                    
+                    
+                    <ul class="responsibilities">
+                        
+                        <li>Developed automated scaling solution reducing cloud spend by 22%.</li>
+                        
+                        <li>Programmed monitoring tools that decreased downtime by 40%.</li>
+                        
+                        <li>Standardized deployment processes, reducing onboarding time for new engineers by 50%.</li>
+                        
+                    </ul>
+                    
+                </div>
+                
+                <div class="project-section">
+                    
+                    <div class="project-name">Internal Tools Development</div>
+                    
+                    
+                    
+                    <ul class="responsibilities">
+                        
+                        <li>Created CI/CD pipeline, accelerating release cycles from monthly to weekly.</li>
+                        
+                        <li>Built custom integrations with Jira and Slack improving team communication and productivity.</li>
+                        
+                        <li>Streamlined bug triage workflow, reducing resolution times by 30%.</li>
+                        
+                    </ul>
+                    
+                </div>
+                
+            
+
+            
+
+            
+        </div>
+        
+    </section>
+    
+
+    <!-- Skills Section -->
+    
+    <section class="section">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            
+            <div class="skill-category">Languages:</div>
+            <div class="skill-list">Python, JavaScript, TypeScript, Java, SQL</div>
+            
+
+            
+            <div class="skill-category">Frameworks & Libraries:</div>
+            <div class="skill-list">React, Node.js, Express, Django, Spring Boot</div>
+            
+
+            
+            <div class="skill-category">Data & Infrastructure:</div>
+            <div class="skill-list">PostgreSQL, MongoDB, AWS, Docker, Kubernetes, Terraform</div>
+            
+
+            
+            <div class="skill-category">Tools & Platforms:</div>
+            <div class="skill-list">Git, Jenkins, Jira, Figma, Grafana, Prometheus</div>
+            
+
+            
+
+            
+
+            
+
+            
+        </div>
+    </section>
+    
+
+    <!-- Projects Section -->
+    
+    <section class="section">
+        <h2 class="section-title">Personal Projects</h2>
+        
+        
+        <div class="project-item">
+            <div class="project-name">
+                Open Source Data Visualization Library
+                
+                    
+                        
+                        <a href="https://github.com/jmitchell-dev/dataviz-lib" style="font-size: 8pt; color: #3498db; text-decoration: none;">[Github]</a>
+                        
+                    
+                        
+                        <a href="https://pypi.org/project/dataviz-lib/" style="font-size: 8pt; color: #3498db; text-decoration: none;">[Pypi]</a>
+                        
+                    
+                        
+                        <a href="https://dataviz-lib.readthedocs.io" style="font-size: 8pt; color: #3498db; text-decoration: none;">[Docs]</a>
+                        
+                    
+                        
+                        <a href="https://github.com/jmitchell-dev/dataviz-lib" style="font-size: 8pt; color: #3498db; text-decoration: none;">[Mcpgithub]</a>
+                        
+                    
+                
+            </div>
+            
+            <div class="project-desc">Created a Python library for interactive data visualization with 5K+ downloads and integration into 3 enterprise analytics platforms.</div>
+            
+            
+        </div>
+        
+        <div class="project-item">
+            <div class="project-name">
+                TaskFlow Automation App
+                
+                    
+                        
+                        <a href="https://github.com/jmitchell-dev/taskflow-app" style="font-size: 8pt; color: #3498db; text-decoration: none;">[Github]</a>
+                        
+                    
+                
+            </div>
+            
+            <div class="project-desc">Developed a cross-platform task automation tool using Electron and React; adopted by 200+ small businesses for workflow management.</div>
+            
+            
+        </div>
+        
+    </section>
+    
+
+    <!-- Education Section -->
+    
+    <section class="section">
+        <h2 class="section-title">Education</h2>
+        
+        
+        <div class="education-item">
+            <div class="item-header">
+                <div>
+                    <div class="item-title">
+                        Bachelor of Science in Computer Science &ndash; University of Texas at Austin
+                    </div>
+                    
+                </div>
+                
+                <div class="date">
+                    2014 &ndash; 2018
+                </div>
+                
+            </div>
+            
+            
+        </div>
+        
+    </section>
+    
+
+    <!-- Certifications Section -->
+    
+
+    <!-- Achievements/Awards Section -->
+    
+
+</body>
+</html>
